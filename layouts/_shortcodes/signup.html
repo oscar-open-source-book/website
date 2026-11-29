@@ -674,7 +674,19 @@
         showMsg('err', '提交失败：' + (d.error || r.status));
       }
     } catch (e) {
-      showMsg('err', '网络错误：' + (e.message || e));
+      // 不要让「服务挂了」看起来像「你的网络有问题」。
+      // 2026-11-18~29 事故：后端静默死亡 11 天，前端一律报
+      // 「网络错误：Failed to fetch / Load failed」，用户第一反应是
+      // 换网/刷新，问题被归因到自己的手机，因此 11 天无人上报。
+      showMsg('err', '报名服务暂时无法连接，不是你的网络问题。'
+        + '<br><span style="font-size:.9em">'
+        + '· 这通常是组委会后台异常，请稍后重试<br>'
+        + '· 若持续失败，可直接在「开源之道」社群联系组织者，'
+        + '说明想参加 ' + escapeHtml(EVENT) + ' 的活动'
+        + '</span>'
+        + '<br><span style="font-size:.78em;color:#8B8B8B;word-break:break-all">'
+        + '（技术信息：' + escapeHtml(String(e.message || e)) + '）'
+        + '</span>');
     } finally {
       btn.disabled = false;
       btn.textContent = '提交报名';
@@ -801,7 +813,7 @@
           byId('edit-form').hidden = false;
         })
         .catch(function (e) {
-          showBox('ef-msg', '网络错误：' + (e && e.message ? e.message : e), 'err');
+          showBox('ef-msg', '报名服务暂时无法连接，不是你的网络问题。请稍后重试，或直接联系组织者。<br><span style="font-size:.78em;color:#8B8B8B;word-break:break-all">（技术信息：' + (e && e.message ? e.message : e) + '）</span>', 'err');
         })
         .finally(function () {
           verifyBtn.disabled = false;
@@ -876,7 +888,7 @@
           }
         })
         .catch(function (e) {
-          showBox('ef-msg2', '网络错误：' + (e && e.message ? e.message : e), 'err');
+          showBox('ef-msg2', '报名服务暂时无法连接，不是你的网络问题。请稍后重试，或直接联系组织者。<br><span style="font-size:.78em;color:#8B8B8B;word-break:break-all">（技术信息：' + (e && e.message ? e.message : e) + '）</span>', 'err');
         })
         .finally(function () {
           saveBtn.disabled = false;
@@ -970,7 +982,7 @@
           }
         })
         .catch(function (e) {
-          showBox('ef-msg3', '网络错误：' + (e && e.message ? e.message : e), 'err');
+          showBox('ef-msg3', '报名服务暂时无法连接，不是你的网络问题。请稍后重试，或直接联系组织者。<br><span style="font-size:.78em;color:#8B8B8B;word-break:break-all">（技术信息：' + (e && e.message ? e.message : e) + '）</span>', 'err');
         })
         .finally(function () {
           cancelYes.disabled = false;
